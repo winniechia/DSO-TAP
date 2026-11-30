@@ -8,6 +8,23 @@ Lab date: November 29, 2026. Hands-on deployment and cleanup verified.
 ## Third-Grade Analogy — Understanding Helm
 Imagine Kubernetes is a school. Helm is the equipment manager, the repository is an equipment catalog, a chart is a reusable installation instruction booklet, and values are the teacher's customized requirements. A namespace is a classroom; a release is the installed equipment package; a revision is a recorded change to that package. Upgrade changes the equipment, rollback restores an earlier arrangement while recording a new revision, and uninstall removes the package. Port forwarding is a temporary passage to the classroom, not a way to build it. Kubernetes keeps the requested equipment in place. Namespaces provide logical isolation, not complete security boundaries.
 
+| Technical Concept | Third-Grade Analogy |
+|---|---|
+| Kubernetes | School |
+| Cluster | School campus |
+| Namespace | Classroom |
+| Helm | Equipment manager |
+| Repository | Equipment catalog |
+| Chart | Installation instruction booklet |
+| Values | Teacher's customized requirements |
+| Release | Installed equipment package |
+| Revision | Recorded change |
+| Upgrade | Change the equipment arrangement |
+| Rollback | Restore an earlier arrangement and record a new change |
+| Uninstall | Remove the equipment |
+| Port Forwarding | Temporary access passage |
+| Pod | Individual piece of installed equipment |
+
 ## Technical Concepts
 Helm renders chart templates with values, submits resources to Kubernetes and tracks releases and revisions. Kubernetes controllers reconcile desired state. Chart version, application version and release revision are distinct. kubectl independently inspects resources; Helm manages the package lifecycle.
 
