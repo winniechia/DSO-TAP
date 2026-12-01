@@ -24,3 +24,9 @@ def test_invalid_endpoint():
     response = client.get("/invalid")
 
     assert response.status_code == 404
+
+
+def test_health_rejects_post():
+    with app.test_client() as client:
+        response = client.post("/health")
+        assert response.status_code == 405
