@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - 'CI-CD/Software-Factory/**'
+      - 'CI-CD/Continuous-Deployment/**'
       - '.github/workflows/software-factory.yml'
   pull_request:
     branches: [main]
     paths:
       - 'CI-CD/Software-Factory/**'
+      - 'CI-CD/Continuous-Deployment/**'
       - '.github/workflows/software-factory.yml'
   workflow_dispatch:
 
@@ -71,6 +73,8 @@ jobs:
           retention-days: 1
 
   publish:
+    outputs:
+      image: ${{ steps.publish-image.outputs.image }}
     needs: build-test-scan
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -97,12 +101,57 @@ jobs:
             -u "${{ github.actor }}" --password-stdin
 
       - name: Publish verified image
+        id: publish-image
         run: |
           IMAGE=ghcr.io/winniechia/dso-tap-software-factory
           docker tag dso-tap-software-factory:${{ github.sha }} \
             "$IMAGE:${{ github.sha }}"
           docker push "$IMAGE:${{ github.sha }}"
+          DIGEST_REF=$(docker image inspect "$IMAGE:${{ github.sha }}" --format '{{index .RepoDigests 0}}')
+          echo "image=$DIGEST_REF" >> "$GITHUB_OUTPUT"
+          echo "Published image: $DIGEST_REF"
 
       - name: Logout from GHCR
         if: always()
         run: docker logout ghcr.io
+
+  deploy:
+    needs: publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout deployment configuration
+        uses: actions/checkout@v7.0.1
+
+      - name: Create temporary Kubernetes cluster
+        run: |
+          kind create cluster \
+            --name dso-tap-auto \
+            --wait 120s
+
+      - name: Verify Kubernetes environment
+        run: |
+          kubectl config current-context
+          kubectl get nodes
+
+      - name: Automatically deploy verified image
+        env:
+          VERIFIED_IMAGE: ${{ needs.publish.outputs.image }}
+        run: |
+          bash CI-CD/Continuous-Deployment/deploy.sh "$VERIFIED_IMAGE"
+
+      - name: Collect deployment evidence
+        if: always()
+        run: |
+          kubectl get deployments,pods,services \
+            -n dso-tap-auto-deploy -o wide || true
+
+      - name: Clean up temporary cluster
+        if: always()
+        run: |
+          kind delete cluster --name dso-tap-auto
