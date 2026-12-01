@@ -1,0 +1,50 @@
+name: Auto Builds
+
+on:
+  push:
+    branches:
+      - main
+      - 'auto-builds/**'
+    paths:
+      - 'CI-CD/Auto-Builds/**'
+      - 'CI-CD/Software-Factory/**'
+      - '.github/workflows/auto-builds.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'CI-CD/Auto-Builds/**'
+      - 'CI-CD/Software-Factory/**'
+      - '.github/workflows/auto-builds.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auto-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v7.0.1
+
+      - name: Validate build script
+        run: bash -n CI-CD/Auto-Builds/build.sh
+
+      - name: Build application
+        env:
+          BUILD_OUTPUT_DIR: ${{ runner.temp }}/auto-builds
+        run: bash CI-CD/Auto-Builds/build.sh
+
+      - name: Verify artifact integrity
+        working-directory: ${{ runner.temp }}/auto-builds
+        run: sha256sum -c *.sha256
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: auto-build-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/auto-builds/
+          retention-days: 1
+          if-no-files-found: error
