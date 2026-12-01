@@ -30,3 +30,7 @@ def test_health_rejects_post():
     with app.test_client() as client:
         response = client.post("/health")
         assert response.status_code == 405
+
+
+def test_deployment_quality_gate_demo():
+    assert False, "Intentional quality gate failure"
