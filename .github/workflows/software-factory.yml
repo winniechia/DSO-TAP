@@ -106,8 +106,17 @@ jobs:
           IMAGE=ghcr.io/winniechia/dso-tap-software-factory
           docker tag dso-tap-software-factory:${{ github.sha }} \
             "$IMAGE:${{ github.sha }}"
-          docker push "$IMAGE:${{ github.sha }}"
-          DIGEST_REF=$(docker image inspect "$IMAGE:${{ github.sha }}" --format '{{index .RepoDigests 0}}')
+          set -o pipefail
+          docker push "$IMAGE:${{ github.sha }}" | tee /tmp/push.log
+
+          DIGEST=$(sed -nE 's/.*digest: (sha256:[a-f0-9]{64}).*/\1/p' /tmp/push.log | tail -n 1)
+
+          if [[ ! "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]; then
+            echo "ERROR: Registry digest not found."
+            exit 1
+          fi
+
+          DIGEST_REF="$IMAGE@$DIGEST"
           echo "image=$DIGEST_REF" >> "$GITHUB_OUTPUT"
           echo "Published image: $DIGEST_REF"
 
