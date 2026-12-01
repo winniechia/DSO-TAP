@@ -5,6 +5,23 @@
 **Lab date:** November 29–30, 2026  
 **Result:** Hands-on implementation and verification passed.
 
+## Quick Navigation & Live Evidence
+
+[![Software Factory status](https://github.com/winniechia/DSO-TAP/actions/workflows/software-factory.yml/badge.svg?branch=main&event=push)](https://github.com/winniechia/DSO-TAP/actions/workflows/software-factory.yml)
+
+| Resource | Direct link |
+|---|---|
+| Technical documentation | [README.md](https://github.com/winniechia/DSO-TAP/blob/main/CI-CD/Software-Factory/README.md) |
+| Software Factory pipeline and execution logs | [GitHub Actions dashboard](https://github.com/winniechia/DSO-TAP/actions/workflows/software-factory.yml) |
+| Published container images, tags and digests | [GitHub Container Registry](https://github.com/users/winniechia/packages/container/package/dso-tap-software-factory) |
+| Pipeline source code | [software-factory.yml](../../.github/workflows/software-factory.yml) |
+| Application source code | [app.py](app.py) |
+| Automated tests | [test_app.py](test_app.py) |
+| Container configuration | [Dockerfile](Dockerfile) |
+| Documentation publication run | [Run 46542351772 — PASS](https://github.com/winniechia/DSO-TAP/actions/runs/46542351772) |
+
+The status badge reflects the workflow's main-branch push status. Use the Actions dashboard for current runs and logs, and the registry for published image versions. Historical verification evidence is recorded in Section 6.
+
 ## 1. Third-Grade Analogy: The Automated Cookie Factory
 
 Imagine a cookie factory where a new recipe starts an automated production line. Machines collect ingredients, bake cookies, inspect quality and safety, and package approved cookies. If an inspection fails, the cookies cannot enter the warehouse. Each approved package receives a label and a digital fingerprint so customers can retrieve the exact product. The warehouse key is returned after shipping.
@@ -290,6 +307,7 @@ An accidental attempt to execute a Dockerfile RUN instruction in the shell produ
 |---|---|---|---|
 | [46522116937](https://github.com/winniechia/DSO-TAP/actions/runs/46522116937) | 4aabae7a31564a441a8816fc521747dfe8316b3b | 65 seconds | PASS |
 | [46538904735](https://github.com/winniechia/DSO-TAP/actions/runs/46538904735) | bcb435ffd35edf05e783fbe32d7f20355d981040 | 51 seconds | PASS |
+| [46542351772](https://github.com/winniechia/DSO-TAP/actions/runs/46542351772) | 50cd5399358af897034b4ef7fd696240d39970a8 | 65 seconds | PASS |
 
 Registry: [dso-tap-software-factory](https://github.com/users/winniechia/packages/container/package/dso-tap-software-factory)
 
