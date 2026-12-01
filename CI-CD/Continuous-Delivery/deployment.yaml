@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: software-factory
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: software-factory
+  template:
+    metadata:
+      labels:
+        app: software-factory
+    spec:
+      containers:
+        - name: software-factory
+          image: ghcr.io/winniechia/dso-tap-software-factory@sha256:1477ec3a9680d4f08e78c7c9e48049183befdd98024c890cac8294aa4a00acb6
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
