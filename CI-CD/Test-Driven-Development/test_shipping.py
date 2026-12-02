@@ -1,3 +1,4 @@
+import pytest
 from shipping import calculate_shipping
 
 
@@ -7,3 +8,8 @@ def test_standard_shipping():
 
 def test_free_shipping():
     assert calculate_shipping(50) == 0
+
+
+def test_negative_order_amount():
+    with pytest.raises(ValueError):
+        calculate_shipping(-1)
