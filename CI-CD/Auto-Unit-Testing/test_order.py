@@ -10,7 +10,7 @@ from order import (
 
 
 @pytest.mark.parametrize("price, quantity, expected", [
-    (10, 3, 999),
+    (10, 3, 30),
     (10, 0, 0),
     (0, 5, 0),
     (2.99, 3, 8.97),
