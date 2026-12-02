@@ -8,6 +8,8 @@
 
 | Resource | Link |
 |---|---|
+| Requirement 1 | [Automated unit tests](01-automated-unit-tests.md) |
+| Requirement 2 | [Pipeline integration](02-pipeline-integration.md) |
 | Existing pipeline | [Auto Builds](../Auto-Builds/README.md) |
 | Demonstration source | [order.py](order.py) |
 | Automated tests | [test_order.py](test_order.py) |
@@ -50,6 +52,12 @@ Imagine a factory making toy cars. Before assembling a car, inspectors check its
 
 ## Competency Requirements
 
+### Separate demonstration documents
+
+1. [Demonstrate ability to set up and run a series of automated unit tests](01-automated-unit-tests.md) — PASS
+2. [Demonstrate ability to add automated tests into an existing pipeline](02-pipeline-integration.md) — PASS
+
+
 | Requirement | Evidence | Result |
 |---|---|---|
 | Demonstrate ability to set up and run a series of automated unit tests | 23 local and hosted tests passed | PASS |
@@ -78,6 +86,8 @@ Push / pull request / manual dispatch
 - No AWS resources provisioned or Kubernetes changes required.
 
 ## Steps Taken and Commands
+
+## 1) Demonstrate ability to set up and run a series of automated unit tests
 
 ### 1. Inspect existing implementation
 
@@ -114,6 +124,8 @@ python3 -m venv .venv
 ```
 
 The virtual environment isolates dependencies. pytest discovers and runs the tests; pytest-cov measures statement and branch coverage. JUnit XML records machine-readable test results. Local execution returned 23 passed, 14 statements with zero missed, six branches with zero partial branches, and 100% coverage.
+
+## 2) Demonstrate ability to add automated tests into an existing pipeline
 
 ### 4. Integrate into the existing pipeline
 
