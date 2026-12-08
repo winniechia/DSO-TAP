@@ -1,0 +1,9 @@
+---
+- name: Configure development environment
+  hosts: development
+  gather_facts: true
+  vars:
+    webserver_title: Development Web Server
+    webserver_environment: Development
+  roles:
+    - webserver

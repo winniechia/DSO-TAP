@@ -1,0 +1,6 @@
+---
+webserver_package: nginx
+webserver_service: nginx
+webserver_document_root: /var/www/html
+webserver_title: DSO-TAP Ansible Role
+webserver_environment: Default

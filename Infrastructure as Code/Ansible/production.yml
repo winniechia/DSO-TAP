@@ -1,0 +1,9 @@
+---
+- name: Configure production environment
+  hosts: production
+  gather_facts: true
+  vars:
+    webserver_title: Production Web Server
+    webserver_environment: Production
+  roles:
+    - webserver
