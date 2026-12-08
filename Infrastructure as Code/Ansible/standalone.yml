@@ -1,0 +1,25 @@
+---
+- name: Configure development web server
+  hosts: development
+  gather_facts: true
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Deploy web page
+      ansible.builtin.copy:
+        content: "<h1>DSO-TAP Standalone Playbook</h1>"
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Ensure Nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
