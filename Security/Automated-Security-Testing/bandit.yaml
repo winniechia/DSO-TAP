@@ -1,0 +1,8 @@
+exclude_dirs:
+  - .venv
+  - __pycache__
+
+tests:
+  - B105
+  - B311
+  - B324
