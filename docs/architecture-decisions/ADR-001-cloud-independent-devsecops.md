@@ -6,7 +6,7 @@
 
 ## Decision
 
-Keep DSO-TAP cloud-independent using WSL2, Docker Desktop, kind Kubernetes, GitHub Actions, GHCR, Trivy, and Argo CD. Do not provision additional AWS resources for the current labs. Preserve the existing Love Fills Memory production environment.
+Keep DSO-TAP cloud-independent using WSL2, Docker Desktop, kind Kubernetes, GitHub Actions, GHCR, Trivy, and Argo CD. Do not provision additional AWS resources for the current labs. Preserve existing production workloads.
 
 After completing DSO-TAP, undertake a separate AWS DevSecOps Pipeline project, reusing the existing Software Factory rather than starting from scratch.
 
@@ -34,7 +34,7 @@ The approved future scope includes Amazon ECR, Amazon EKS, AWS IAM, Argo CD, and
 | Infrastructure as code | Kubernetes manifests | Terraform or CloudFormation, plus Kubernetes manifests |
 | Cost management | Local resources | AWS Budgets and resource cleanup |
 
-The AWS alternatives are planning candidates, not final service selections. Assess costs, IAM least privilege, network isolation, deployment strategy, and teardown before provisioning. Do not modify Love Fills Memory production resources.
+The AWS alternatives are planning candidates, not final service selections. Assess costs, IAM least privilege, network isolation, deployment strategy, and teardown before provisioning. Do not modify existing production resources. Follow [ADR-002](ADR-002-cloud-sandbox-isolation.md) for cloud isolation.
 
 ## Roadmap and Handoff Checkpoint
 
