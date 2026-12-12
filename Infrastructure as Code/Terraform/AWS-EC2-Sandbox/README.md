@@ -18,7 +18,8 @@ Demonstrate ability to use terraform to create EC2 in AWS sandbox
 | Deployment evidence | [Verified results](#deployment-evidence) |
 | Cleanup evidence | [Verified cleanup](#cleanup-evidence) |
 | CI workflow, registry and badge | N/A: no automated checks reported for this PR; no container registry used |
-| Screenshots | Captured before cleanup; public versions pending privacy review |
+| Screenshots | [EC2 running](evidence/01-ec2-running.png), [EC2 tags](evidence/02-ec2-tags.png), [EBS encryption](evidence/03-ebs-encryption.png) |
+| Evidence commit | [b1fbd5e](https://github.com/winniechia/DSO-TAP/commit/b1fbd5e) |
 
 ## Third-Grade Analogy
 
@@ -179,7 +180,15 @@ Five Terraform-managed objects consisted of four AWS resources (VPC, subnet, sec
 | Security group ingress / egress | Empty / empty |
 | Route table | Active local route for 10.100.0.0/16 only |
 
-Standard CPU credits were verified in the plan, not independently queried after deployment. Screenshots captured the running instance, tags and encrypted storage; publication is pending redaction.
+Standard CPU credits were verified in the plan, not independently queried after deployment. Screenshots captured before cleanup were sanitized and published in commit b1fbd5e.
+
+| Visual evidence | Observed configuration |
+|---|---|
+| [EC2 running](evidence/01-ec2-running.png) | Running t3.micro, private IP, no public IP, IMDSv2 required |
+| [EC2 tags](evidence/02-ec2-tags.png) | Project, Environment and ManagedBy ownership tags |
+| [EBS encryption](evidence/03-ebs-encryption.png) | Attached, encrypted 8 GiB volume |
+
+These are historical screenshots, not evidence of currently running infrastructure. The gp3 volume type was independently verified through AWS CLI.
 
 ## Cleanup Evidence
 
@@ -237,9 +246,9 @@ I provisioned a private EC2 instance using Terraform with account, region and IA
 - HashiCorp signing-key fingerprint was not independently verified.
 - No CI checks were reported for the implementation PR.
 - Final billing and independent health verification of existing workloads remain outstanding.
-- Public screenshots remain pending sanitization; no raw sensitive artifacts are published here.
+- Published screenshots are sanitized historical evidence; raw screenshots are excluded from the repository.
 - Formal evaluator acceptance of the sandbox and competency remains unverified.
 
 ## Final Assessment
 
-**Hands-on requirement: PASS based on observed provisioning and cleanup.** The implementation is merged and the verified results are documented. Public visual evidence and formal competency closure remain pending. This assessment does not claim a comprehensive security audit or formal authorization.
+**Hands-on requirement: PASS based on observed provisioning and cleanup.** The implementation is merged and the verified results are documented. Sanitized visual evidence is published. Formal evaluator acceptance remains pending. This assessment does not claim a comprehensive security audit or formal authorization.
