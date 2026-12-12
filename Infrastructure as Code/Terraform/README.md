@@ -1,5 +1,10 @@
 # DSO-TAP
 
+## Terraform Competency Navigation
+
+- [AWS EC2 Sandbox — verified provisioning and cleanup](AWS-EC2-Sandbox/README.md)
+- [AWS S3 Lab](AWS-S3-Lab.md)
+
 ## Infrastructure as Code with Terraform — Small AWS Project
 
 This repository documents hands-on DevOps and cloud engineering practice. This small project demonstrates how to implement **Infrastructure as Code (IaC)** using **Terraform** to provision and manage an **Amazon S3 bucket on AWS**.
