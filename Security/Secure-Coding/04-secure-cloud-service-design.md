@@ -55,6 +55,34 @@ Choose controls based on the service needs; health and resource observations do 
 
 I designed a simple private web service and selected application, runtime and network protections appropriate to the lab.
 
+## Evaluator Walkthrough
+
+### What
+
+I designed a simple private web service and selected application, runtime and network protections appropriate to the lab.
+
+### Why
+
+Protect a simple service while keeping authorized access and health monitoring available.
+
+### How
+
+1. Designed GET / and GET /health.
+2. Configured Gunicorn and container limits.
+3. Restricted ingress to authorized client SG.
+4. Verified HTTP responses and health.
+5. Reconfirmed access.
+
+### Evidence
+
+Both endpoints returned HTTP 200; five headers passed; memory limit 256 MiB, CPU limit 0.5 and PID limit 100 verified; authorized client reconfirmed.
+
+See the linked historical evidence table for recorded results; raw logs are not published.
+
+### Limitations
+
+Application HTTP is not TLS; no load test; app version 1.0.0 differs from image tag 1.0.3. Account-wide billing was not audited. Historical lab evidence only; formal evaluator acceptance pending.
+
 ## 30-Second Demo
 
 Show the two endpoints in app.py, resource limits and historical HTTP 200 evidence. This is a repository walkthrough of the completed lab, not a live AWS demonstration.
