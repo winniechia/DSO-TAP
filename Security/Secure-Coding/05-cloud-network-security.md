@@ -12,6 +12,19 @@ Source links are repository evidence, not a running service. Raw logs remain loc
 
 Review the linked source and [architecture](README.md#architecture). The original offline bundle, bootstrap scripts and IAM configuration are retained locally outside GitHub. A complete cloud rebuild cannot be performed from this repository alone. No new deployment is required for this historical demonstration.
 
+From the repository root, use a local Python environment and Docker (no AWS resources are created):
+
+```bash
+cd Security/Secure-Coding
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+docker build -t dso-tap-secure-coding:local-review .
+```
+
+These are reproduction commands, not newly observed results. Dependency installation and image build require access to their package sources. For runtime validation, follow the [historical runtime configuration](README.md#container-runtime-hardening).
+
 ## Third-Grade Analogy
 
 A school gate admits only students with the correct pass, even when other visitors can walk up to it.
@@ -23,10 +36,10 @@ Python, Flask, Gunicorn, Docker and Amazon Linux 2023 on private AWS EC2 in us-e
 ## Steps Taken
 
 1. Created isolated VPC and subnet.
-2. configured app ingress TCP 8080 from authorized SG only.
-3. restricted app egress to S3 HTTPS.
-4. tested authorized, unauthorized and fresh authorized clients.
-5. removed temporary network resources..
+2. Configured app ingress TCP 8080 from authorized SG only.
+3. Restricted app egress to S3 HTTPS.
+4. Tested authorized, unauthorized and fresh authorized clients.
+5. Removed temporary network resources.
 
 ## Actual Evidence
 
