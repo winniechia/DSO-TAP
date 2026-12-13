@@ -12,6 +12,19 @@ Source links are repository evidence, not a running service. Raw logs remain loc
 
 Review the linked source and [architecture](README.md#architecture). The original offline bundle, bootstrap scripts and IAM configuration are retained locally outside GitHub. A complete cloud rebuild cannot be performed from this repository alone. No new deployment is required for this historical demonstration.
 
+From the repository root, use a local Python environment and Docker (no AWS resources are created):
+
+```bash
+cd Security/Secure-Coding
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+docker build -t dso-tap-secure-coding:local-review .
+```
+
+These are reproduction commands, not newly observed results. Dependency installation and image build require access to their package sources. For runtime validation, follow the [historical runtime configuration](README.md#container-runtime-hardening).
+
 ## Third-Grade Analogy
 
 A school protects its classrooms with a fence, locked doors and rules for who can enter. Each layer protects against a different problem.
@@ -23,10 +36,10 @@ Python, Flask, Gunicorn, Docker and Amazon Linux 2023 on private AWS EC2 in us-e
 ## Steps Taken
 
 1. Defined private subnet and routing.
-2. restricted IAM and security groups.
-3. selected encrypted 8 GiB gp3 and IMDSv2.
-4. applied non-root container controls.
-5. inspected the deployed configuration..
+2. Restricted IAM and security groups.
+3. Selected encrypted 8 GiB gp3 and IMDSv2.
+4. Applied non-root container controls.
+5. Inspected the deployed configuration.
 
 ## Actual Evidence
 
