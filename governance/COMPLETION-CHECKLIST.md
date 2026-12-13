@@ -13,3 +13,7 @@
 - [ ] Formal evaluator acceptance reported separately.
 
 Record actual results; unchecked items block completion.
+
+## Mandatory evaluator walkthrough
+
+Each independent numbered competency document must include an `Evaluator Walkthrough` with five explicit subheadings in order: What, Why, How, Evidence, Limitations. Preserve existing required sections and distinguish observed evidence from unexecuted tests. G6 must verify all five subheadings and evidence alignment for every requirement before merge.
