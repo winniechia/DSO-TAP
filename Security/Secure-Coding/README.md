@@ -25,7 +25,7 @@ networking, security validation, and infrastructure lifecycle management.
 
 ## Secure Coding Competency Requirements (1–5)
 
-Requirements 3–5 use the wording supplied by the user. Requirements 1–2 retain the previously recorded wording, pending confirmation against the original source.
+Requirements 3–5 use the wording supplied by the user, with Demo/demo expanded to Demonstrate as directed. Requirements 1–2 retain the previously recorded wording, pending confirmation against the original source.
 
 The five DSO-TAP requirements are mapped below to the implementation and
 observed validation evidence. Status refers to the learning-lab demonstration,
@@ -54,7 +54,7 @@ not formal competency certification.
   independently confirmed at the final checkpoint, and comprehensive
   vulnerability scanning remains unverified.
 
-### 3. demo ability/experience to implement secure coding architecture when deploying cloud applications
+### 3. Demonstrate ability/experience to implement secure coding architecture when deploying cloud applications
 
 - Implementation: Packaged a hardened container and offline dependencies,
   used private S3 artifact storage and a restricted gateway endpoint, and
@@ -66,7 +66,7 @@ not formal competency certification.
   [Troubleshooting and Lessons Learned](#troubleshooting-and-lessons-learned).
 - Status: Demonstrated; container-to-IMDS isolation was not tested.
 
-### 4. Demo ability /experience to design a simple cloud service and select appropriate security measures to protect it
+### 4. Demonstrate ability /experience to design a simple cloud service and select appropriate security measures to protect it
 
 - Implementation: Designed a Flask service with application and health endpoints,
   Gunicorn, restricted container resources, security headers, and access limited
@@ -78,7 +78,7 @@ not formal competency certification.
   [Network Security Validation](#network-security-validation).
 - Status: Demonstrated; application HTTPS/TLS and load testing remain future work.
 
-### 5. demo ability experience to apply basic network security techniques in a cloud environment
+### 5. Demonstrate ability experience to apply basic network security techniques in a cloud environment
 
 - Implementation: Isolated VPC and private subnet, no public IP or internet/NAT
   route, restricted security group ingress and egress, and S3 gateway endpoint.
