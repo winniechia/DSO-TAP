@@ -25,7 +25,7 @@ networking, security validation, and infrastructure lifecycle management.
 
 ## Secure Coding Competency Requirements (1–5)
 
-Requirements 3–5 use the wording supplied by the user, with Demo/demo expanded to Demonstrate as directed. Requirements 1–2 retain the previously recorded wording, pending confirmation against the original source.
+All five requirement headings match the user-confirmed [requirements baseline](REQUIREMENTS.md).
 
 The five DSO-TAP requirements are mapped below to the implementation and
 observed validation evidence. Status refers to the learning-lab demonstration,
