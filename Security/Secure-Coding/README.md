@@ -23,6 +23,76 @@ networking, security validation, and infrastructure lifecycle management.
 | Temporary AWS resource cleanup | COMPLETE |
 | Security evidence preservation | COMPLETE |
 
+## Secure Coding Competency Requirements (1–5)
+
+All five requirement headings match the user-confirmed [requirements baseline](REQUIREMENTS.md).
+
+The five DSO-TAP requirements are mapped below to the implementation and
+observed validation evidence. Status refers to the learning-lab demonstration,
+not formal competency certification.
+
+### 1. Demonstrate ability/experience defining a security architecture
+
+- Implementation: Defined a defense-in-depth architecture spanning application,
+  container, artifact storage, IAM, private networking, and encrypted storage.
+- Evidence: Architecture diagram, verified private routing, restricted IAM and
+  security group configuration, and container runtime inspection.
+- References: [Architecture](#architecture), [IAM and Network Security](#iam-and-network-security).
+- Status: Demonstrated.
+
+### 2. Demonstrate ability/experience to implement methods and tools to secure software during development and test
+
+- Implementation: Python/Flask security headers, pinned direct dependencies,
+  digest-pinned Docker base image, non-root runtime, SHA-256 verification,
+  and eleven application test definitions.
+- Evidence: Five HTTP security headers verified, runtime hardening passed,
+  read-only filesystem write rejected, and artifact checksums matched.
+- References: [Application Security](#application-security),
+  [Software Supply Chain Integrity](#software-supply-chain-integrity),
+  [Container Runtime Hardening](#container-runtime-hardening).
+- Status: Demonstrated; execution of the eleven application tests was not
+  independently confirmed at the final checkpoint, and comprehensive
+  vulnerability scanning remains unverified.
+
+### 3. Demonstrate ability/experience to implement secure coding architecture when deploying cloud applications
+
+- Implementation: Packaged a hardened container and offline dependencies,
+  used private S3 artifact storage and a restricted gateway endpoint, and
+  deployed on private EC2 with a dedicated artifact-read role.
+- Evidence: Download and archive integrity checks passed; application bootstrap
+  and runtime validation passed; encrypted root storage and IMDSv2 configuration verified.
+- References: [Architecture](#architecture),
+  [Software Supply Chain Integrity](#software-supply-chain-integrity),
+  [Troubleshooting and Lessons Learned](#troubleshooting-and-lessons-learned).
+- Status: Demonstrated; container-to-IMDS isolation was not tested.
+
+### 4. Demonstrate ability /experience to design a simple cloud service and select appropriate security measures to protect it
+
+- Implementation: Designed a Flask service with application and health endpoints,
+  Gunicorn, restricted container resources, security headers, and access limited
+  to an authorized client security group.
+- Evidence: HTTP 200 responses, five security headers, runtime hardening checks,
+  and successful authorized-client reconfirmation.
+- References: [Application Security](#application-security),
+  [Container Runtime Hardening](#container-runtime-hardening),
+  [Network Security Validation](#network-security-validation).
+- Status: Demonstrated; application HTTPS/TLS and load testing remain future work.
+
+### 5. Demonstrate ability experience to apply basic network security techniques in a cloud environment
+
+- Implementation: Isolated VPC and private subnet, no public IP or internet/NAT
+  route, restricted security group ingress and egress, and S3 gateway endpoint.
+- Evidence: NET-01 through NET-07 passed, including three unauthorized TCP 8080
+  timeouts and a fresh authorized positive control.
+- References: [IAM and Network Security](#iam-and-network-security),
+  [Network Security Validation](#network-security-validation).
+- Status: Demonstrated; the experiment used equivalent separate clients and
+  did not independently isolate the rule responsible for every timeout.
+
+All five requirements have documented hands-on evidence. Raw evidence is retained
+locally; remaining validation limitations are recorded in the
+[Security Improvement Backlog](#security-improvement-backlog).
+
 ## Learning Objectives
 
 - Apply secure coding principles.
