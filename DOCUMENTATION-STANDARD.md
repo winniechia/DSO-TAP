@@ -1,6 +1,6 @@
 # DSO-TAP Documentation Standard
 
-Baseline recovered from the approved December 8, 2026 Documentation Consistency Audit and Ansible example, and the December 1 documentation standard. Exact original conversation transcripts were not available in the retrieved summary.
+Working standard based on the governance decisions discussed in this project. Historical documentation conventions, including independent documents and Excel alignment, require confirmation against the original source or an approved example. Do not treat this draft as proof that historical instructions were recovered.
 
 ## Required deliverables
 
