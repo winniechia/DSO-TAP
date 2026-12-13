@@ -23,6 +23,18 @@ networking, security validation, and infrastructure lifecycle management.
 | Temporary AWS resource cleanup | COMPLETE |
 | Security evidence preservation | COMPLETE |
 
+## Quick Navigation & Live Evidence
+
+1. [Demonstrate ability/experience defining a security architecture](01-security-architecture.md)
+2. [Demonstrate ability/experience to implement methods and tools to secure software during development and test](02-secure-software-development-and-test.md)
+3. [Demonstrate ability/experience to implement secure coding architecture when deploying cloud applications](03-secure-cloud-deployment-architecture.md)
+4. [Demonstrate ability /experience to design a simple cloud service and select appropriate security measures to protect it](04-secure-cloud-service-design.md)
+5. [Demonstrate ability experience to apply basic network security techniques in a cloud environment](05-cloud-network-security.md)
+
+[Requirements](REQUIREMENTS.md) | [Traceability](TRACEABILITY.md) | [Checkpoint](CHECKPOINT.md)
+
+Historical lab evidence only; no running AWS service remains. Documentation acceptance and Excel alignment are pending.
+
 ## Secure Coding Competency Requirements (1–5)
 
 All five requirement headings match the user-confirmed [requirements baseline](REQUIREMENTS.md).
