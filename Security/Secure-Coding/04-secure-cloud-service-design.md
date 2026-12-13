@@ -12,6 +12,19 @@ Source links are repository evidence, not a running service. Raw logs remain loc
 
 Review the linked source and [architecture](README.md#architecture). The original offline bundle, bootstrap scripts and IAM configuration are retained locally outside GitHub. A complete cloud rebuild cannot be performed from this repository alone. No new deployment is required for this historical demonstration.
 
+From the repository root, use a local Python environment and Docker (no AWS resources are created):
+
+```bash
+cd Security/Secure-Coding
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+docker build -t dso-tap-secure-coding:local-review .
+```
+
+These are reproduction commands, not newly observed results. Dependency installation and image build require access to their package sources. For runtime validation, follow the [historical runtime configuration](README.md#container-runtime-hardening).
+
 ## Third-Grade Analogy
 
 A library has a service desk for approved visitors and a sign that shows whether it is open.
@@ -23,10 +36,10 @@ Python, Flask, Gunicorn, Docker and Amazon Linux 2023 on private AWS EC2 in us-e
 ## Steps Taken
 
 1. Designed GET / and GET /health.
-2. configured Gunicorn and container limits.
-3. restricted ingress to authorized client SG.
-4. verified HTTP responses and health.
-5. reconfirmed access..
+2. Configured Gunicorn and container limits.
+3. Restricted ingress to authorized client SG.
+4. Verified HTTP responses and health.
+5. Reconfirmed access.
 
 ## Actual Evidence
 
