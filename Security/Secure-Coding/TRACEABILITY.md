@@ -14,10 +14,10 @@ Five confirmed requirements, five mapped, five assessed as lab demonstrations. F
 
 ## Independent documents and Excel alignment
 
-| ID | Document | Excel row |
+| ID | Document | Excel-ready entry |
 |---|---|---|
-| SC-01 | [01-security-architecture.md](01-security-architecture.md) | Pending workbook retrieval |
-| SC-02 | [02-secure-software-development-and-test.md](02-secure-software-development-and-test.md) | Pending workbook retrieval |
-| SC-03 | [03-secure-cloud-deployment-architecture.md](03-secure-cloud-deployment-architecture.md) | Pending workbook retrieval |
-| SC-04 | [04-secure-cloud-service-design.md](04-secure-cloud-service-design.md) | Pending workbook retrieval |
-| SC-05 | [05-cloud-network-security.md](05-cloud-network-security.md) | Pending workbook retrieval |
+| SC-01 | [01-security-architecture.md](01-security-architecture.md) | [Copy-ready summary](EXCEL-COMPETENCY-SUMMARY.md) |
+| SC-02 | [02-secure-software-development-and-test.md](02-secure-software-development-and-test.md) | [Copy-ready summary](EXCEL-COMPETENCY-SUMMARY.md) |
+| SC-03 | [03-secure-cloud-deployment-architecture.md](03-secure-cloud-deployment-architecture.md) | [Copy-ready summary](EXCEL-COMPETENCY-SUMMARY.md) |
+| SC-04 | [04-secure-cloud-service-design.md](04-secure-cloud-service-design.md) | [Copy-ready summary](EXCEL-COMPETENCY-SUMMARY.md) |
+| SC-05 | [05-cloud-network-security.md](05-cloud-network-security.md) | [Copy-ready summary](EXCEL-COMPETENCY-SUMMARY.md) |
