@@ -33,7 +33,7 @@ networking, security validation, and infrastructure lifecycle management.
 
 [Requirements](REQUIREMENTS.md) | [Traceability](TRACEABILITY.md) | [Checkpoint](CHECKPOINT.md) | [Excel Competency Summary](EXCEL-COMPETENCY-SUMMARY.md)
 
-Historical lab evidence only; no running AWS service remains. Copy-ready Excel summaries are available; final documentation audit is pending.
+Historical lab evidence only; no running AWS service remains. Copy-ready Excel summaries are available; [final documentation audit](G6-AUDIT.md) passed against the approved scope.
 
 ## Secure Coding Competency Requirements (1–5)
 
