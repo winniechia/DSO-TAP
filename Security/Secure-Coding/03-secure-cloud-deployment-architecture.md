@@ -56,6 +56,35 @@ Distinguish Docker image identifiers from archive configuration digests. Fail cl
 
 I deployed a verified offline artifact into private AWS infrastructure and validated the hardened runtime without expanding IAM.
 
+## Evaluator Walkthrough
+
+### What
+
+I deployed a verified offline artifact into private AWS infrastructure and validated the hardened runtime without expanding IAM.
+
+### Why
+
+Deploy without public internet routing while preserving artifact integrity and least privilege.
+
+### How
+
+1. Packaged image and RPMs.
+2. Uploaded encrypted S3 artifact.
+3. Verified checksums.
+4. Deployed private EC2 with encrypted storage.
+5. Corrected image identity expectation.
+6. Validated bootstrap and runtime.
+
+### Evidence
+
+Bundle and internal checksum checks passed; corrected bootstrap passed; UID/GID 10001, zero capabilities, read-only filesystem and health verified.
+
+See the linked historical evidence table for recorded results; raw logs are not published.
+
+### Limitations
+
+Container-to-IMDS isolation untested; host kernel and SELinux warnings require assessment; bootstrap scripts retained locally. Account-wide billing was not audited. Historical lab evidence only; formal evaluator acceptance pending.
+
 ## 30-Second Demo
 
 Show the deployment architecture, integrity table and runtime evidence; explain the failed-closed bootstrap correction. This is a repository walkthrough of the completed lab, not a live AWS demonstration.
