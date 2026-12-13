@@ -2,10 +2,10 @@
 
 - Baseline: 5/5 confirmed; publication authorized by user December 12, 2026 PT.
 - G1–G4: five lab demonstrations mapped and assessed with limitations; network 7/7 PASS.
-- G5: five independent documents created; navigation and traceability updated; five copy-ready Excel summaries saved; final alignment audit pending.
+- G5: five independent documents created; navigation and traceability updated; five copy-ready Excel summaries saved; final alignment audit passed on approved scope.
 - Branch: `docs/secure-coding-independent`; implementation PR #13, requirements PR #14, governance PR #15 merged.
 - Evidence: historical README tables and local raw logs; offline bundle retained locally.
 - AWS: six instances and volumes removed; temporary network deleted; S3 objects and versions removed; empty bucket and IAM retained. Billing not audited.
 - Limitations: final unit-test execution, vulnerability assessment, TLS, IMDS isolation, load testing and formal acceptance unverified or deferred.
-- G6: [Audit findings](G6-AUDIT.md) saved; five Excel Tools fields verified. Exact original eight-item correction checklist and final PR checks remain open.
-- Next: reconcile outstanding audit items, verify PR checks, obtain merge approval, merge and verify main. Do not merge before G6 passes.
+- G6: [Audit findings](G6-AUDIT.md) saved; five Excel Tools fields verified. G6 passed against documented standard; user approved replacement scope because exact original eight-item checklist could not be recovered.
+- Next: verify final PR checks, obtain merge approval, merge and verify main. Do not merge before G6 passes.
