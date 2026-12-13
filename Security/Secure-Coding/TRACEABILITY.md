@@ -11,3 +11,13 @@ Authoritative wording: [REQUIREMENTS.md](REQUIREMENTS.md). Detailed evidence and
 | SC-05 | Private VPC, routing, SG restrictions, S3 endpoint | NET-01–07 passed | Demonstrated; equivalent clients, not same-instance test |
 
 Five confirmed requirements, five mapped, five assessed as lab demonstrations. Formal evaluator acceptance pending. Raw evidence retained locally.
+
+## Independent documents and Excel alignment
+
+| ID | Document | Excel row |
+|---|---|---|
+| SC-01 | [01-security-architecture.md](01-security-architecture.md) | Pending workbook retrieval |
+| SC-02 | [02-secure-software-development-and-test.md](02-secure-software-development-and-test.md) | Pending workbook retrieval |
+| SC-03 | [03-secure-cloud-deployment-architecture.md](03-secure-cloud-deployment-architecture.md) | Pending workbook retrieval |
+| SC-04 | [04-secure-cloud-service-design.md](04-secure-cloud-service-design.md) | Pending workbook retrieval |
+| SC-05 | [05-cloud-network-security.md](05-cloud-network-security.md) | Pending workbook retrieval |
