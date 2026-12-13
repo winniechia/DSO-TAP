@@ -7,4 +7,5 @@
 - Evidence: historical README tables and local raw logs; offline bundle retained locally.
 - AWS: six instances and volumes removed; temporary network deleted; S3 objects and versions removed; empty bucket and IAM retained. Billing not audited.
 - Limitations: final unit-test execution, vulnerability assessment, TLS, IMDS isolation, load testing and formal acceptance unverified or deferred.
-- Next: verify copy-ready summary alignment, audit all links and deliverables, then review PR. Do not merge before G6 passes.
+- G6: [Audit findings](G6-AUDIT.md) saved; five Excel Tools fields verified. Exact original eight-item correction checklist and final PR checks remain open.
+- Next: reconcile outstanding audit items, verify PR checks, obtain merge approval, merge and verify main. Do not merge before G6 passes.
