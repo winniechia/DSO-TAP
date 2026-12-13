@@ -55,6 +55,34 @@ Use positive-negative-positive controls; distinguish timeout from other failures
 
 I applied private routing and security group isolation and verified seven planned network tests, including a fresh positive control.
 
+## Evaluator Walkthrough
+
+### What
+
+I applied private routing and security group isolation and verified seven planned network tests, including a fresh positive control.
+
+### Why
+
+Restrict connectivity and verify authorized and unauthorized access outcomes.
+
+### How
+
+1. Created isolated VPC and subnet.
+2. Configured app ingress TCP 8080 from authorized SG only.
+3. Restricted app egress to S3 HTTPS.
+4. Tested authorized, unauthorized and fresh authorized clients.
+5. Removed temporary network resources.
+
+### Evidence
+
+NET-01–03: HTTP 200 and five headers; NET-04–05: TCP 22 and 443 timed out; NET-06: three unauthorized TCP 8080 timeouts; NET-07: fresh authorized HTTP 200. All 7 passed.
+
+See the linked historical evidence table for recorded results; raw logs are not published.
+
+### Limitations
+
+Separate equivalent clients, not same-instance testing; timeouts do not independently isolate each blocking rule; default NACL retained. Account-wide billing was not audited. Historical evidence only; formal acceptance pending.
+
 ## 30-Second Demo
 
 Show the security group matrix and seven historical test results; explain why the fresh positive control matters. This is a repository walkthrough of the completed lab, not a live AWS demonstration.

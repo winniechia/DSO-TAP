@@ -55,6 +55,34 @@ Architecture is more than a diagram: controls need observed configuration and ru
 
 I defined and validated a layered architecture with private networking, restricted identities, encrypted storage and hardened containers.
 
+## Evaluator Walkthrough
+
+### What
+
+I defined and validated a layered architecture with private networking, restricted identities, encrypted storage and hardened containers.
+
+### Why
+
+Reduce exposure and limit compromise through independent layers rather than relying on one control.
+
+### How
+
+1. Defined private subnet and routing.
+2. Restricted IAM and security groups.
+3. Selected encrypted 8 GiB gp3 and IMDSv2.
+4. Applied non-root container controls.
+5. Inspected the deployed configuration.
+
+### Evidence
+
+Private routing, restricted IAM, encrypted EBS and runtime inspection verified. No public IP, NAT or internet gateway.
+
+See the linked historical evidence table for recorded results; raw logs are not published.
+
+### Limitations
+
+Diagram rendering and container metadata isolation were not independently verified. Account-wide billing was not audited. Historical lab evidence only; formal evaluator acceptance pending.
+
 ## 30-Second Demo
 
 Review the architecture diagram and IAM table; compare the runtime and network validation tables. This is a repository walkthrough of the completed lab, not a live AWS demonstration.

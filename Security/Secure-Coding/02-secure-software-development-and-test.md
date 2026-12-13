@@ -55,6 +55,34 @@ A checksum is not a vulnerability scan or proof of publisher authenticity. A tes
 
 I implemented application security controls, reproducible packaging and negative runtime testing, and documented the unverified unit-test execution.
 
+## Evaluator Walkthrough
+
+### What
+
+I implemented application security controls, reproducible packaging and negative runtime testing, and documented the unverified unit-test execution.
+
+### Why
+
+Reduce browser-side risks, improve reproducibility and detect integrity or runtime-control failures.
+
+### How
+
+1. Implemented application headers and endpoints.
+2. Pinned direct dependencies and base image.
+3. Wrote eleven test definitions.
+4. Built and checked the bundle.
+5. Verified headers and rejected filesystem writes.
+
+### Evidence
+
+Five HTTP headers verified; checksum checks passed; non-root and read-only runtime checks passed. Eleven unit test definitions exist, but final execution is unverified.
+
+See the linked historical evidence table for recorded results; raw logs are not published.
+
+### Limitations
+
+No confirmed final pytest run, comprehensive vulnerability scan or artifact signature verification. Account-wide billing was not audited. Historical lab evidence only; formal evaluator acceptance pending.
+
 ## 30-Second Demo
 
 Inspect app.py, Dockerfile and test_app.py; show the five observed header results and rejected write. This is a repository walkthrough of the completed lab, not a live AWS demonstration.
