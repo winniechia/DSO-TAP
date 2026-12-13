@@ -12,6 +12,19 @@ Source links are repository evidence, not a running service. Raw logs remain loc
 
 Review the linked source and [architecture](README.md#architecture). The original offline bundle, bootstrap scripts and IAM configuration are retained locally outside GitHub. A complete cloud rebuild cannot be performed from this repository alone. No new deployment is required for this historical demonstration.
 
+From the repository root, use a local Python environment and Docker (no AWS resources are created):
+
+```bash
+cd Security/Secure-Coding
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+docker build -t dso-tap-secure-coding:local-review .
+```
+
+These are reproduction commands, not newly observed results. Dependency installation and image build require access to their package sources. For runtime validation, follow the [historical runtime configuration](README.md#container-runtime-hardening).
+
 ## Third-Grade Analogy
 
 A lunchbox checklist checks that the lid is closed and that nothing unwanted gets inside.
@@ -23,10 +36,10 @@ Python, Flask, Gunicorn, Docker and Amazon Linux 2023 on private AWS EC2 in us-e
 ## Steps Taken
 
 1. Implemented application headers and endpoints.
-2. pinned direct dependencies and base image.
-3. wrote eleven test definitions.
-4. built and checked the bundle.
-5. verified headers and rejected filesystem writes..
+2. Pinned direct dependencies and base image.
+3. Wrote eleven test definitions.
+4. Built and checked the bundle.
+5. Verified headers and rejected filesystem writes.
 
 ## Actual Evidence
 
