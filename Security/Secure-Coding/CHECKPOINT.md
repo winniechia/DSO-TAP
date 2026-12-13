@@ -1,11 +1,11 @@
 # Secure Coding Checkpoint
 
-- Requirements baseline: 5/5 user-confirmed; see [REQUIREMENTS.md](REQUIREMENTS.md).
-- Implementation and assessment: 5/5 mapped; see [TRACEABILITY.md](TRACEABILITY.md).
-- Network validation: 7/7 PASS.
-- Temporary AWS compute, volumes, network and S3 objects removed; empty bucket and IAM retained. Account billing not audited.
-- Raw evidence and offline bundle retained locally.
-- Original implementation commit: `bc7171e9a57fe7335e8440becabdaaf57a3eb8f9`.
-- Documentation branch: `docs/secure-coding-requirements`, PR #14.
-- Next: review PR #14 against baseline, merge if checks permit, sync local main, and establish repository-wide governance.
-- Outstanding: final unit test execution, vulnerability scanning, TLS, load testing, formal evaluator acceptance.
+- Baseline: 5/5 confirmed; publication authorized by user December 12, 2026 PT.
+- G1–G4: five lab demonstrations mapped and assessed with limitations; network 7/7 PASS.
+- G5: five independent documents created; navigation and traceability updated; five copy-ready Excel summaries saved; final alignment audit passed on approved scope.
+- Branch: `docs/secure-coding-independent`; implementation PR #13, requirements PR #14, governance PR #15 merged.
+- Evidence: historical README tables and local raw logs; offline bundle retained locally.
+- AWS: six instances and volumes removed; temporary network deleted; S3 objects and versions removed; empty bucket and IAM retained. Billing not audited.
+- Limitations: final unit-test execution, vulnerability assessment, TLS, IMDS isolation, load testing and formal acceptance unverified or deferred.
+- G6: [Audit findings](G6-AUDIT.md) saved; five Excel Tools fields verified. G6 passed against documented standard; user approved replacement scope because exact original eight-item checklist could not be recovered.
+- Next: verify final PR checks, obtain merge approval, merge and verify main. Do not merge before G6 passes.
