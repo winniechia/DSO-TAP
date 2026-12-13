@@ -16,3 +16,7 @@ Working standard based on the governance decisions discussed in this project. Hi
 Before merge, compare original requirement count, numbered independent document count, exact headings, README links, evidence links, evaluator explanation, demo and Excel-ready entries. Check that links resolve and distinguish live resources from historical evidence. Record limitations and cleanup status. Missing deliverables block completion. Do not fabricate evidence or expose restricted information.
 
 Additional exact formatting conventions not recovered from the original source remain subject to user confirmation.
+
+## Mandatory evaluator walkthrough
+
+Each independent numbered competency document must include an `Evaluator Walkthrough` with five explicit subheadings in order: What, Why, How, Evidence, Limitations. Preserve existing required sections and distinguish observed evidence from unexecuted tests. G6 must verify all five subheadings and evidence alignment for every requirement before merge.
