@@ -31,9 +31,9 @@ networking, security validation, and infrastructure lifecycle management.
 4. [Demonstrate ability /experience to design a simple cloud service and select appropriate security measures to protect it](04-secure-cloud-service-design.md)
 5. [Demonstrate ability experience to apply basic network security techniques in a cloud environment](05-cloud-network-security.md)
 
-[Requirements](REQUIREMENTS.md) | [Traceability](TRACEABILITY.md) | [Checkpoint](CHECKPOINT.md)
+[Requirements](REQUIREMENTS.md) | [Traceability](TRACEABILITY.md) | [Checkpoint](CHECKPOINT.md) | [Excel Competency Summary](EXCEL-COMPETENCY-SUMMARY.md)
 
-Historical lab evidence only; no running AWS service remains. Documentation acceptance and Excel alignment are pending.
+Historical lab evidence only; no running AWS service remains. Copy-ready Excel summaries are available; final documentation audit is pending.
 
 ## Secure Coding Competency Requirements (1–5)
 
