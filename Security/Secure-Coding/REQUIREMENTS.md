@@ -7,3 +7,5 @@ Confirmed by the user on 2026-12-12 (Pacific time). Original numbering and confi
 3. Demonstrate ability/experience to implement secure coding architecture when deploying cloud applications
 4. Demonstrate ability /experience to design a simple cloud service and select appropriate security measures to protect it
 5. Demonstrate ability experience to apply basic network security techniques in a cloud environment
+
+Publication authorization: user explicitly confirmed on December 12, 2026 (Pacific time).
